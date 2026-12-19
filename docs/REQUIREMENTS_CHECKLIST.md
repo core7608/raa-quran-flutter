@@ -41,10 +41,10 @@ Last update: Phase 1 development.
 | README | Implemented | includes public API section |
 | DESIGN_SYSTEM.md | Implemented | |
 | Architecture documentation | Implemented | `docs/ARCHITECTURE.md` |
-| Tests | Tested | 22 tests passing locally |
-| Screenshots | In Progress | golden-based captures |
-| Working build on Android and iOS | In Progress | Android build to be verified here; iOS requires macOS (documented) |
-| Acceptance: launches, navigates, persists | Tested | widget tests; device verification ongoing |
+| Tests | Tested | 22 unit/widget tests + 7 goldens passing locally; CI green |
+| Screenshots | Tested | golden captures in `test/goldens/expected/` |
+| Working build on Android and iOS | Tested | Android APK (debug + release) built locally; unsigned iOS build succeeded on GitHub macOS runner |
+| Acceptance: launches, navigates, persists | Tested | widget tests; Android build; on-device launch verification pending |
 
 ## Phase 2+ (tracked for later)
 
