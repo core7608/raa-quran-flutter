@@ -1,13 +1,18 @@
 import '../../../core/database/app_database.dart';
 import '../../../core/database/daos/profile_dao.dart';
 import '../../../core/database/enums.dart';
+import '../../../core/errors/failure.dart';
+import '../../../core/errors/result.dart';
 import '../domain/profile.dart';
 
 /// Reads and writes the local profile. No account, no network.
 abstract interface class ProfileRepository {
   Stream<Profile?> watch();
   Future<Profile?> get();
-  Future<void> save({required String name, Gender? gender});
+
+  /// Commands return a [Result] so callers can branch on failure without
+  /// catching implementation exceptions.
+  Future<Result<void>> save({required String name, Gender? gender});
 }
 
 class DriftProfileRepository implements ProfileRepository {
@@ -22,8 +27,22 @@ class DriftProfileRepository implements ProfileRepository {
   Future<Profile?> get() async => _toDomain(await _dao.getProfile());
 
   @override
-  Future<void> save({required String name, Gender? gender}) =>
-      _dao.saveProfile(name: name, gender: gender);
+  Future<Result<void>> save({required String name, Gender? gender}) async {
+    final String trimmed = name.trim();
+    if (trimmed.isEmpty) {
+      return const FailureResult<void>(
+        ValidationFailure('Profile name must not be empty'),
+      );
+    }
+    try {
+      await _dao.saveProfile(name: trimmed, gender: gender);
+      return const Success<void>(null);
+    } on Exception catch (error) {
+      return FailureResult<void>(
+        DatabaseFailure('Could not save the profile', cause: error),
+      );
+    }
+  }
 
   static Profile? _toDomain(UserProfile? row) {
     if (row == null) return null;

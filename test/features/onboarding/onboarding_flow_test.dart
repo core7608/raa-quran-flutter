@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:raa/app/raa_app.dart';
 import 'package:raa/core/database/enums.dart';
 import 'package:raa/core/design/theme/raa_theme.dart';
+import 'package:raa/core/errors/result.dart';
 import 'package:raa/core/l10n/generated/app_localizations.dart';
 import 'package:raa/core/settings/settings_controller.dart';
 import 'package:raa/core/settings/settings_repository.dart';
@@ -25,8 +26,9 @@ class _FakeProfileRepository implements ProfileRepository {
   Stream<Profile?> watch() => Stream<Profile?>.value(saved);
 
   @override
-  Future<void> save({required String name, Gender? gender}) async {
+  Future<Result<void>> save({required String name, Gender? gender}) async {
     saved = Profile(name: name, gender: gender);
+    return const Success<void>(null);
   }
 }
 

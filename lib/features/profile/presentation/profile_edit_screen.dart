@@ -10,6 +10,7 @@ import '../../../core/design/components/raa_states.dart';
 import '../../../core/design/components/raa_text_field.dart';
 import '../../../core/design/theme/raa_theme_extension.dart';
 import '../../../core/design/tokens/raa_spacing.dart';
+import '../../../core/errors/result.dart';
 import '../domain/profile.dart';
 import 'profile_providers.dart';
 
@@ -70,9 +71,16 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
       _nameError = null;
       _saving = true;
     });
-    await ref.read(profileRepositoryProvider).save(name: name, gender: _gender);
+    final Result<void> result = await ref
+        .read(profileRepositoryProvider)
+        .save(name: name, gender: _gender);
     if (!mounted) return;
     setState(() => _saving = false);
+    if (result is FailureResult<void>) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.errorGenericBody)));
+      return;
+    }
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(context.l10n.profileSaved)));
     if (context.canPop()) context.pop();

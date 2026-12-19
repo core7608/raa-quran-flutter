@@ -8,6 +8,7 @@ import '../../../core/design/components/raa_text_field.dart';
 import '../../../core/design/theme/raa_theme_extension.dart';
 import '../../../core/design/tokens/raa_motion.dart';
 import '../../../core/design/tokens/raa_spacing.dart';
+import '../../../core/errors/result.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../profile/presentation/profile_providers.dart';
 
@@ -65,9 +66,16 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
       return;
     }
     setState(() => _finishing = true);
-    await ref
+    final Result<void> result = await ref
         .read(profileRepositoryProvider)
         .save(name: _name.text.trim(), gender: _gender);
+    if (!mounted) return;
+    if (result is FailureResult<void>) {
+      setState(() => _finishing = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.errorGenericBody)));
+      return;
+    }
     // Completing onboarding flips the router redirect to /home.
     await ref.read(settingsProvider.notifier).completeOnboarding();
   }
