@@ -89,12 +89,12 @@ sections is 32.
 
 | Token | Value | Use |
 | ----- | ----- | --- |
-| xs | 8 | small chips |
-| sm | 12 | inputs inside cards, list selection |
-| md | 16 | fields, tiles |
-| lg | 20 | cards |
-| xl | 24 | dialogs, brand mark |
-| xxl | 28 | sheets, onboarding mark |
+| xs | 10 | small chips |
+| sm | 14 | inputs inside cards, list selection |
+| md | 18 | fields, tiles |
+| lg | 26 | cards |
+| xl | 32 | dialogs, brand mark |
+| xxl | 36 | sheets, onboarding mark |
 | pill | 999 | buttons, progress, dots |
 
 ## 6. Elevation & borders

@@ -33,6 +33,11 @@ class MainShell extends StatelessWidget {
         bottomBar: GlassTabBar.bottom(
           selectedIndex: navigationShell.currentIndex,
           onTabSelected: _goBranch,
+          selectedIconColor: scheme.primary,
+          unselectedIconColor: scheme.onSurfaceVariant,
+          selectedLabelColor: scheme.primary,
+          unselectedLabelColor: scheme.onSurfaceVariant,
+          interactionGlowColor: scheme.primary.withValues(alpha: 0.25),
           textStyle: context.textTheme.labelSmall,
           unselectedLabelStyle: context.textTheme.labelSmall,
           selectedLabelStyle: context.textTheme.labelSmall?.copyWith(
@@ -77,27 +82,52 @@ class MainShell extends StatelessWidget {
           onDestinationSelected: _goBranch,
           destinations: <Widget>[
             NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
+              icon: Icon(
+                Icons.home_outlined,
+                color: navigationShell.currentIndex == 0
+                    ? scheme.primary
+                    : scheme.onSurfaceVariant,
+              ),
+              selectedIcon: Icon(Icons.home, color: scheme.primary),
               label: context.l10n.navHome,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              selectedIcon: const Icon(Icons.menu_book),
+              icon: Icon(
+                Icons.menu_book_outlined,
+                color: navigationShell.currentIndex == 1
+                    ? scheme.primary
+                    : scheme.onSurfaceVariant,
+              ),
+              selectedIcon: Icon(Icons.menu_book, color: scheme.primary),
               label: context.l10n.navQuran,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.local_library_outlined),
-              selectedIcon: const Icon(Icons.local_library),
+              icon: Icon(
+                Icons.local_library_outlined,
+                color: navigationShell.currentIndex == 2
+                    ? scheme.primary
+                    : scheme.onSurfaceVariant,
+              ),
+              selectedIcon: Icon(Icons.local_library, color: scheme.primary),
               label: context.l10n.navLibrary,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.explore_outlined),
-              selectedIcon: const Icon(Icons.explore),
+              icon: Icon(
+                Icons.explore_outlined,
+                color: navigationShell.currentIndex == 3
+                    ? scheme.primary
+                    : scheme.onSurfaceVariant,
+              ),
+              selectedIcon: Icon(Icons.explore, color: scheme.primary),
               label: context.l10n.navDiscover,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.more_horiz),
+              icon: Icon(
+                Icons.more_horiz,
+                color: navigationShell.currentIndex == 4
+                    ? scheme.primary
+                    : scheme.onSurfaceVariant,
+              ),
               label: context.l10n.navMore,
             ),
           ],

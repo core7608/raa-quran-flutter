@@ -20,14 +20,15 @@ abstract final class RaaSpacing {
   static const double sectionGap = xxl;
 }
 
-/// Corner radii. RAA leans on soft, generous rounding.
+/// Corner radii. RAA leans on soft, generous rounding, following the
+/// concentric iOS 27 scale used across the design.
 abstract final class RaaRadii {
-  static const double xs = 8;
-  static const double sm = 12;
-  static const double md = 16;
-  static const double lg = 20;
-  static const double xl = 24;
-  static const double xxl = 28;
+  static const double xs = 10;
+  static const double sm = 14;
+  static const double md = 18;
+  static const double lg = 26;
+  static const double xl = 32;
+  static const double xxl = 36;
   static const double pill = 999;
 
   static const BorderRadius card = BorderRadius.all(Radius.circular(lg));
