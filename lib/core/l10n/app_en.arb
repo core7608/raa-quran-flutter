@@ -1,0 +1,143 @@
+{
+  "@@locale": "en",
+  "appName": "RAA",
+  "@appName": {
+    "description": "Application name"
+  },
+  "languageNameEnglish": "English",
+  "languageNameArabic": "العربية",
+  "cancel": "Cancel",
+  "save": "Save",
+  "done": "Done",
+  "next": "Next",
+  "back": "Back",
+  "skip": "Skip",
+  "start": "Start",
+  "close": "Close",
+  "retry": "Try again",
+  "search": "Search",
+  "edit": "Edit",
+  "comingSoon": "Coming soon",
+  "laterPhase": "Available in an upcoming phase",
+  "navHome": "Home",
+  "navQuran": "Quran",
+  "navLibrary": "Library",
+  "navDiscover": "Discover",
+  "navMore": "More",
+  "onboardingWelcomeTitle": "Welcome to RAA",
+  "onboardingWelcomeBody": "A calm companion for the Quran, books and everyday Islamic tools.",
+  "onboardingNameTitle": "What should we call you?",
+  "onboardingNameHint": "Your name",
+  "onboardingNameRequired": "Please enter your name first.",
+  "onboardingGenderTitle": "Gender (optional)",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderPreferNotToSay": "Prefer not to say",
+  "onboardingLanguageTitle": "Choose your language",
+  "onboardingLanguageBody": "You can change this later in Settings.",
+  "onboardingPermissionsTitle": "Permissions, only when needed",
+  "onboardingPermissionsBody": "RAA asks for a permission only at the moment a feature needs it, with a clear explanation. Nothing is requested during setup.",
+  "onboardingReadyTitle": "All set",
+  "onboardingReadyBody": "Your preferences stay on this device.",
+  "homeGreetingMorning": "Good morning, {name}",
+  "@homeGreetingMorning": {
+    "description": "Home header greeting before noon",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maryam"
+      }
+    }
+  },
+  "homeGreetingAfternoon": "Good afternoon, {name}",
+  "@homeGreetingAfternoon": {
+    "description": "Home header greeting between noon and sunset",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maryam"
+      }
+    }
+  },
+  "homeGreetingEvening": "Good evening, {name}",
+  "@homeGreetingEvening": {
+    "description": "Home header greeting after sunset",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maryam"
+      }
+    }
+  },
+  "homeContinueReading": "Continue reading",
+  "homeContinueReadingEmptyTitle": "Nothing open yet",
+  "homeContinueReadingEmptyBody": "Start a surah or a book and your place will appear here.",
+  "homeQuickAccess": "Quick access",
+  "homeRecentlyOpened": "Recently opened",
+  "homeRecentlyOpenedEmpty": "Your recently opened content will appear here.",
+  "quickQuran": "Quran",
+  "quickListen": "Listen only",
+  "quickPrayerTimes": "Prayer times",
+  "quickQibla": "Qibla",
+  "quickLibrary": "Library",
+  "quickDiscover": "Discover",
+  "quranTitle": "Quran",
+  "quranEmptyTitle": "The Mushaf is coming next",
+  "quranEmptyBody": "Reading, listening and tafsir arrive in Phase 2.",
+  "libraryTitle": "Library",
+  "libraryEmptyTitle": "Your library is waiting",
+  "libraryEmptyBody": "Books, categories and the reading room arrive in Phase 3.",
+  "discoverTitle": "Discover",
+  "discoverEmptyTitle": "Nothing to discover yet",
+  "discoverEmptyBody": "Featured content will appear here as it is added.",
+  "moreTitle": "More",
+  "moreProfile": "Profile",
+  "moreSettings": "Settings",
+  "moreAbout": "About RAA",
+  "moreSources": "Sources & credits",
+  "morePrivacy": "Privacy",
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsLanguage": "Language",
+  "settingsNotifications": "Notifications",
+  "settingsAccessibility": "Accessibility",
+  "settingsDownloads": "Downloads & storage",
+  "settingsAbout": "About",
+  "settingsPrivacy": "Privacy",
+  "settingsSources": "Sources & credits",
+  "themeModeTitle": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "languageTitle": "Language",
+  "languageSubtitle": "Interface language",
+  "notificationsEmptyTitle": "No notifications are scheduled yet",
+  "notificationsEmptyBody": "Prayer-time reminders will be offered when Prayer Times is added, and the permission is only requested then.",
+  "accessibilityTitle": "Accessibility",
+  "accessibilityTextScale": "Text size",
+  "accessibilityReduceMotion": "Follow system reduce-motion setting",
+  "downloadsEmptyTitle": "No downloads yet",
+  "downloadsEmptyBody": "Downloaded Quran pages, audio and books will be managed here.",
+  "aboutTitle": "About RAA",
+  "aboutBody": "RAA is a local-first Islamic companion. Your reading data stays on your device.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "Application version shown in the about screen",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "privacyTitle": "Privacy",
+  "privacyBody": "RAA stores your profile, preferences, bookmarks and reading progress locally on this device. No account is required and private reading data is not uploaded automatically.",
+  "sourcesTitle": "Sources & credits",
+  "sourcesBody": "Religious content is only included from documented, verified sources with attribution.",
+  "profileTitle": "Profile",
+  "profileName": "Name",
+  "profileGender": "Gender",
+  "profileSaved": "Profile saved",
+  "errorGenericTitle": "Something went wrong",
+  "errorGenericBody": "Please try again."
+}
