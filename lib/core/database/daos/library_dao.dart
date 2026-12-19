@@ -97,12 +97,22 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
     String? label,
     String? note,
   }) {
-    return into(bookmarks).insertOnConflictUpdate(
+    return into(bookmarks).insert(
       BookmarksCompanion.insert(
         contentType: kind,
         contentId: contentId,
         label: Value<String?>(label),
         note: Value<String?>(note),
+      ),
+      onConflict: DoUpdate(
+        ($BookmarksTable old) => BookmarksCompanion(
+          label: Value<String?>(label),
+          note: Value<String?>(note),
+        ),
+        target: <Column<Object>>[
+          bookmarks.contentType,
+          bookmarks.contentId,
+        ],
       ),
     );
   }

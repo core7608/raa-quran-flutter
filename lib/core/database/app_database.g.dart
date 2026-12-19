@@ -2734,6 +2734,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     readingHistoryEntries,
     downloads,
   ];
+  @override
+  DriftDatabaseOptions get options =>
+      const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
 typedef $$UserProfilesTableCreateCompanionBuilder =

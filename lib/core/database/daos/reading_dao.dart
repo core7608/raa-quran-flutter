@@ -25,13 +25,24 @@ class ReadingDao extends DatabaseAccessor<AppDatabase> with _$ReadingDaoMixin {
     required String position,
     double fraction = 0,
   }) {
-    return into(readingProgressEntries).insertOnConflictUpdate(
+    return into(readingProgressEntries).insert(
       ReadingProgressEntriesCompanion.insert(
         contentType: contentType,
         contentId: contentId,
         position: position,
         fraction: Value<double>(fraction),
         updatedAt: Value<DateTime>(DateTime.now()),
+      ),
+      onConflict: DoUpdate(
+        ($ReadingProgressEntriesTable old) => ReadingProgressEntriesCompanion(
+          position: Value<String>(position),
+          fraction: Value<double>(fraction),
+          updatedAt: Value<DateTime>(DateTime.now()),
+        ),
+        target: <Column<Object>>[
+          readingProgressEntries.contentType,
+          readingProgressEntries.contentId,
+        ],
       ),
     );
   }
@@ -54,6 +65,7 @@ class ReadingDao extends DatabaseAccessor<AppDatabase> with _$ReadingDaoMixin {
     return (select(readingProgressEntries)
           ..orderBy(<OrderClauseGenerator<$ReadingProgressEntriesTable>>[
             ($ReadingProgressEntriesTable t) => OrderingTerm.desc(t.updatedAt),
+            ($ReadingProgressEntriesTable t) => OrderingTerm.desc(t.id),
           ])
           ..limit(1))
         .watchSingleOrNull();
