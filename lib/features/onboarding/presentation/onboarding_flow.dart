@@ -155,20 +155,27 @@ class _WelcomeStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme scheme = context.colorScheme;
     return Center(
-      child: SingleChildScrollView(
+      child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: RaaSpacing.xl),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            ClipRRect(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(RaaRadii.xxl),
+            Container(
+              width: 104,
+              height: 104,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: scheme.primary,
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(RaaRadii.xxl),
+                ),
               ),
-              child: Image.asset(
-                'assets/images/onboarding-dawn.webp',
-                height: 220,
-                width: double.infinity,
-                fit: BoxFit.cover,
+              child: Text(
+                'راء',
+                style: context.textTheme.displaySmall?.copyWith(
+                  color: scheme.onPrimary,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             const SizedBox(height: RaaSpacing.xxl),

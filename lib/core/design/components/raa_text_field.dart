@@ -1,9 +1,11 @@
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../platform/raa_platform.dart';
 import '../theme/raa_theme_extension.dart';
 import '../tokens/raa_spacing.dart';
 
-/// RAA's styled text field.
+/// RAA's styled text field: Liquid Glass on iOS, Material on Android.
 class RaaTextField extends StatelessWidget {
   const RaaTextField({
     super.key,
@@ -42,6 +44,50 @@ class RaaTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme scheme = context.colorScheme;
+    final Widget field = RaaPlatform.isIOS
+        ? GlassTextField(
+            controller: controller,
+            focusNode: focusNode,
+            placeholder: hint,
+            prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
+            obscureText: obscureText,
+            maxLines: maxLines,
+            enabled: enabled,
+            keyboardType: keyboardType,
+            textInputAction: textInputAction,
+            textCapitalization: textCapitalization,
+            autofillHints: autofillHints?.toList() ?? const <String>[],
+            onChanged: onChanged,
+            onSubmitted: onSubmitted,
+            textStyle: context.textTheme.bodyLarge,
+            placeholderStyle: context.textTheme.bodyLarge?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+            height: RaaSizes.fieldHeight,
+            shape: const LiquidRoundedRectangle(borderRadius: RaaRadii.md),
+          )
+        : TextField(
+            controller: controller,
+            focusNode: focusNode,
+            obscureText: obscureText,
+            maxLines: maxLines,
+            enabled: enabled,
+            textInputAction: textInputAction,
+            keyboardType: keyboardType,
+            textCapitalization: textCapitalization,
+            autofillHints: autofillHints,
+            onChanged: onChanged,
+            onSubmitted: onSubmitted,
+            decoration: InputDecoration(
+              hintText: hint,
+              prefixIcon: prefixIcon == null
+                  ? null
+                  : Icon(prefixIcon, size: 20),
+              errorText: errorText,
+            ),
+          );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -49,24 +95,14 @@ class RaaTextField extends StatelessWidget {
           Text(label!, style: context.textTheme.labelLarge),
           const SizedBox(height: RaaSpacing.xs),
         ],
-        TextField(
-          controller: controller,
-          obscureText: obscureText,
-          maxLines: maxLines,
-          textInputAction: textInputAction,
-          keyboardType: keyboardType,
-          textCapitalization: textCapitalization,
-          autofillHints: autofillHints,
-          onChanged: onChanged,
-          onSubmitted: onSubmitted,
-          focusNode: focusNode,
-          enabled: enabled,
-          decoration: InputDecoration(
-            hintText: hint,
-            prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 20),
-            errorText: errorText,
+        field,
+        if (RaaPlatform.isIOS && errorText != null) ...<Widget>[
+          const SizedBox(height: RaaSpacing.xxs),
+          Text(
+            errorText!,
+            style: context.textTheme.bodySmall?.copyWith(color: scheme.error),
           ),
-        ),
+        ],
       ],
     );
   }
@@ -105,6 +141,18 @@ class _RaaSearchFieldState extends State<RaaSearchField> {
 
   @override
   Widget build(BuildContext context) {
+    if (RaaPlatform.isIOS) {
+      return GlassSearchBar(
+        controller: _controller,
+        placeholder: widget.hint ?? context.l10n.search,
+        onChanged: widget.onChanged,
+        textStyle: context.textTheme.bodyLarge,
+        placeholderStyle: context.textTheme.bodyLarge?.copyWith(
+          color: context.colorScheme.onSurfaceVariant,
+        ),
+      );
+    }
+
     return TextField(
       controller: _controller,
       textInputAction: TextInputAction.search,

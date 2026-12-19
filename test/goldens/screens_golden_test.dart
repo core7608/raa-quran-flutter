@@ -110,6 +110,18 @@ void main() {
     );
   });
 
+  testWidgets('onboarding identity - Arabic light iOS', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester, locale: 'ar', target: RaaPlatformTarget.ios);
+    await tester.tap(find.text('ابدأ'));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(RaaApp),
+      matchesGoldenFile('expected/onboarding_identity_ar_light_ios.png'),
+    );
+  });
+
   testWidgets('home - Arabic light Android', (WidgetTester tester) async {
     await pumpApp(tester, locale: 'ar', onboarded: true);
     await expectLater(

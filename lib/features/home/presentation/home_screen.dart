@@ -39,12 +39,7 @@ class HomeScreen extends ConsumerWidget {
 
     return RaaScaffold(
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          RaaSpacing.md,
-          RaaSpacing.xs,
-          RaaSpacing.md,
-          RaaSpacing.xl,
-        ),
+        padding: EdgeInsets.zero,
         children: <Widget>[
           _HomeHero(
             greeting: profile.isLoading
@@ -52,26 +47,39 @@ class HomeScreen extends ConsumerWidget {
                 : _greeting(context, now.hour, profile.value?.name ?? ''),
             dateText: dateText,
           ),
-          const SizedBox(height: RaaSpacing.xl),
-          RaaSectionHeader(context.l10n.homeContinueReading),
-          _ContinueReadingCard(progress: progress),
-          const SizedBox(height: RaaSpacing.xl),
-          RaaSectionHeader(context.l10n.homeQuickAccess),
-          const _QuickAccessGrid(),
-          if (history.isNotEmpty) ...<Widget>[
-            const SizedBox(height: RaaSpacing.xl),
-            RaaSectionHeader(context.l10n.homeRecentlyOpened),
-            for (final ReadingHistoryEntry entry in history.take(3))
-              RaaCard(
-                margin: const EdgeInsets.only(bottom: RaaSpacing.xs),
-                padding: EdgeInsets.zero,
-                child: RaaListItem(
-                  title: entry.contentId,
-                  subtitle: DateFormat.yMMMd(localeTag).format(entry.openedAt),
-                  leadingIcon: Icons.history,
-                ),
-              ),
-          ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              RaaSpacing.md,
+              RaaSpacing.lg,
+              RaaSpacing.md,
+              RaaSpacing.xl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                RaaSectionHeader(context.l10n.homeContinueReading),
+                _ContinueReadingCard(progress: progress),
+                const SizedBox(height: RaaSpacing.xl),
+                RaaSectionHeader(context.l10n.homeQuickAccess),
+                const _QuickAccessGrid(),
+                if (history.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: RaaSpacing.xl),
+                  RaaSectionHeader(context.l10n.homeRecentlyOpened),
+                  for (final ReadingHistoryEntry entry in history.take(3))
+                    RaaCard(
+                      margin: const EdgeInsets.only(bottom: RaaSpacing.xs),
+                      padding: EdgeInsets.zero,
+                      child: RaaListItem(
+                        title: entry.contentId,
+                        subtitle: DateFormat.yMMMd(localeTag)
+                            .format(entry.openedAt),
+                        leadingIcon: Icons.history,
+                      ),
+                    ),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -84,6 +92,8 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+/// Full-bleed atmospheric header: the botanical image is part of the page,
+/// fading into the background instead of sitting inside a card.
 class _HomeHero extends StatelessWidget {
   const _HomeHero({required this.greeting, required this.dateText});
 
@@ -94,82 +104,85 @@ class _HomeHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = context.colorScheme;
-    final bool isDark = context.isDark;
     final bool isRtl = context.isRtl;
+    final bool isDark = context.isDark;
+    final Color canvas = scheme.surfaceContainerLowest;
 
-    return ClipRRect(
-      borderRadius: const BorderRadius.all(Radius.circular(RaaRadii.xl)),
-      child: SizedBox(
-        height: 172,
-        child: Stack(
-          fit: StackFit.expand,
-          children: <Widget>[
-            Transform.flip(
-              flipX: !isRtl,
-              child: Image.asset(
-                'assets/images/hero-botanical.webp',
-                fit: BoxFit.cover,
-                alignment: Alignment.topLeft,
-                excludeFromSemantics: true,
-              ),
+    return SizedBox(
+      height: 188,
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Transform.flip(
+            flipX: !isRtl,
+            child: Image.asset(
+              'assets/images/hero-botanical.webp',
+              fit: BoxFit.cover,
+              alignment: Alignment.topLeft,
+              excludeFromSemantics: true,
             ),
-            if (isDark)
-              ColoredBox(
-                color: scheme.surfaceContainerLowest.withValues(alpha: 0.55),
-              ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: <Color>[
-                    scheme.surfaceContainerLowest.withValues(alpha: 0),
-                    scheme.surfaceContainerLowest.withValues(alpha: 0.55),
-                    scheme.surfaceContainerLowest,
-                  ],
-                  stops: const <double>[0, 0.5, 1],
-                ),
-              ),
-            ),
-            PositionedDirectional(
-              start: RaaSpacing.lg,
-              end: RaaSpacing.xs,
-              bottom: RaaSpacing.xs,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        if (greeting == null)
-                          const RaaSkeleton(width: 180, height: 26)
-                        else
-                          Text(
-                            greeting!,
-                            style: context.textTheme.headlineSmall,
-                          ),
-                        const SizedBox(height: RaaSpacing.xxs),
-                        Text(
-                          dateText,
-                          style: context.textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  RaaIconButton(
-                    icon: Icons.settings_outlined,
-                    semanticLabel: context.l10n.settingsTitle,
-                    onPressed: () => context.push(Routes.settings),
-                  ),
+          ),
+          if (isDark) ColoredBox(color: canvas.withValues(alpha: 0.45)),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: <Color>[
+                  canvas.withValues(alpha: 0),
+                  canvas.withValues(alpha: 0),
+                  canvas,
                 ],
+                stops: const <double>[0, 0.52, 1],
               ),
             ),
-          ],
-        ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+                end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+                colors: <Color>[
+                  canvas.withValues(alpha: 0.82),
+                  canvas.withValues(alpha: 0.38),
+                  canvas.withValues(alpha: 0),
+                ],
+                stops: const <double>[0, 0.52, 0.82],
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            top: RaaSpacing.xxs,
+            end: RaaSpacing.xxs,
+            child: RaaIconButton(
+              icon: Icons.settings_outlined,
+              semanticLabel: context.l10n.settingsTitle,
+              onPressed: () => context.push(Routes.settings),
+            ),
+          ),
+          PositionedDirectional(
+            start: RaaSpacing.lg,
+            end: RaaSpacing.lg,
+            bottom: RaaSpacing.md,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (greeting == null)
+                  const RaaSkeleton(width: 180, height: 26)
+                else
+                  Text(greeting!, style: context.textTheme.headlineSmall),
+                const SizedBox(height: RaaSpacing.xxs),
+                Text(
+                  dateText,
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
