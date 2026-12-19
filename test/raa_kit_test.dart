@@ -20,10 +20,7 @@ void main() {
                 children: <Widget>[
                   const RaaSectionHeader('Section'),
                   RaaCard(
-                    child: Text(
-                      'content',
-                      style: context.textTheme.bodyMedium,
-                    ),
+                    child: Text('content', style: context.textTheme.bodyMedium),
                   ),
                   const RaaEmptyState(
                     icon: Icons.menu_book_outlined,

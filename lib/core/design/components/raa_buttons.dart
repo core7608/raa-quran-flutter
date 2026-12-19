@@ -96,7 +96,9 @@ class RaaIconButton extends StatelessWidget {
       iconSize: RaaSizes.icon,
       style: IconButton.styleFrom(
         minimumSize: const Size.square(RaaSizes.minTapTarget),
-        backgroundColor: filled ? scheme.surfaceContainerHigh : Colors.transparent,
+        backgroundColor: filled
+            ? scheme.surfaceContainerHigh
+            : Colors.transparent,
         foregroundColor: scheme.onSurface,
       ),
       icon: Icon(icon),

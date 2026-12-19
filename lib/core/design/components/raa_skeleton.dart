@@ -73,7 +73,11 @@ class RaaSkeletonListTile extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: RaaSpacing.sm),
       child: Row(
         children: <Widget>[
-          RaaSkeleton(width: 44, height: 44, borderRadius: BorderRadius.all(Radius.circular(RaaRadii.md))),
+          RaaSkeleton(
+            width: 44,
+            height: 44,
+            borderRadius: BorderRadius.all(Radius.circular(RaaRadii.md)),
+          ),
           SizedBox(width: RaaSpacing.sm),
           Expanded(
             child: Column(

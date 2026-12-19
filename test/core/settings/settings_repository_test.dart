@@ -46,9 +46,6 @@ void main() {
   test('unknown persisted theme falls back to light', () {
     final SettingsStore store = InMemorySettingsStore();
     store.setString(SettingsKeys.themeMode, 'not-a-mode');
-    expect(
-      SettingsRepository(store).read().themeMode,
-      ThemeMode.light,
-    );
+    expect(SettingsRepository(store).read().themeMode, ThemeMode.light);
   });
 }

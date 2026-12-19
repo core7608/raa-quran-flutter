@@ -31,8 +31,9 @@ abstract final class RaaRadii {
   static const double pill = 999;
 
   static const BorderRadius card = BorderRadius.all(Radius.circular(lg));
-  static const BorderRadius sheet =
-      BorderRadius.vertical(top: Radius.circular(xxl));
+  static const BorderRadius sheet = BorderRadius.vertical(
+    top: Radius.circular(xxl),
+  );
   static const BorderRadius field = BorderRadius.all(Radius.circular(md));
   static const BorderRadius button = BorderRadius.all(Radius.circular(pill));
 }

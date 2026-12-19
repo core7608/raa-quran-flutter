@@ -7,17 +7,11 @@ import '../tokens/raa_typography.dart';
 /// Builds the RAA Material 3 and Cupertino themes from the design tokens.
 abstract final class RaaTheme {
   static ThemeData light() {
-    return _build(
-      scheme: RaaPalette.lightScheme,
-      brand: RaaColors.light,
-    );
+    return _build(scheme: RaaPalette.lightScheme, brand: RaaColors.light);
   }
 
   static ThemeData dark() {
-    return _build(
-      scheme: RaaPalette.darkScheme,
-      brand: RaaColors.dark,
-    );
+    return _build(scheme: RaaPalette.darkScheme, brand: RaaColors.dark);
   }
 
   static ThemeData _build({

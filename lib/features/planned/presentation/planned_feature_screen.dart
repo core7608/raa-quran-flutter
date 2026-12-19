@@ -17,25 +17,25 @@ class PlannedFeatureScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final (IconData icon, String title, String body) = switch (featureId) {
       'listen' => (
-          Icons.headphones_outlined,
-          context.l10n.quickListen,
-          context.l10n.plannedListenBody,
-        ),
+        Icons.headphones_outlined,
+        context.l10n.quickListen,
+        context.l10n.plannedListenBody,
+      ),
       'prayer-times' => (
-          Icons.schedule_outlined,
-          context.l10n.quickPrayerTimes,
-          context.l10n.plannedPrayerTimesBody,
-        ),
+        Icons.schedule_outlined,
+        context.l10n.quickPrayerTimes,
+        context.l10n.plannedPrayerTimesBody,
+      ),
       'qibla' => (
-          Icons.explore_outlined,
-          context.l10n.quickQibla,
-          context.l10n.plannedQiblaBody,
-        ),
+        Icons.explore_outlined,
+        context.l10n.quickQibla,
+        context.l10n.plannedQiblaBody,
+      ),
       _ => (
-          Icons.auto_awesome_outlined,
-          context.l10n.comingSoon,
-          context.l10n.laterPhase,
-        ),
+        Icons.auto_awesome_outlined,
+        context.l10n.comingSoon,
+        context.l10n.laterPhase,
+      ),
     };
 
     return RaaScaffold(

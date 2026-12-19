@@ -16,10 +16,7 @@ class SourcesScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(RaaSpacing.md),
         children: <Widget>[
-          Text(
-            context.l10n.sourcesBody,
-            style: context.textTheme.bodyLarge,
-          ),
+          Text(context.l10n.sourcesBody, style: context.textTheme.bodyLarge),
           const SizedBox(height: RaaSpacing.xl),
           Text(
             context.l10n.sourcesFontAttribution,

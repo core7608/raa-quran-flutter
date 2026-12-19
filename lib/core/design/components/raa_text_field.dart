@@ -74,12 +74,7 @@ class RaaTextField extends StatelessWidget {
 
 /// Search field with a leading magnifier and a clear affordance.
 class RaaSearchField extends StatefulWidget {
-  const RaaSearchField({
-    super.key,
-    this.hint,
-    this.onChanged,
-    this.controller,
-  });
+  const RaaSearchField({super.key, this.hint, this.onChanged, this.controller});
 
   final String? hint;
   final ValueChanged<String>? onChanged;

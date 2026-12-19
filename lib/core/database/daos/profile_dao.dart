@@ -28,9 +28,9 @@ class ProfileDao extends DatabaseAccessor<AppDatabase> with _$ProfileDaoMixin {
         ),
       );
     } else {
-      await (update(userProfiles)
-            ..where((UserProfiles t) => t.id.equals(existing.id)))
-          .write(
+      await (update(
+        userProfiles,
+      )..where((UserProfiles t) => t.id.equals(existing.id))).write(
         UserProfilesCompanion(
           name: Value<String>(name),
           gender: Value<Gender?>(gender),

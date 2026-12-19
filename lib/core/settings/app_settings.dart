@@ -55,10 +55,10 @@ class AppSettings {
 
   @override
   int get hashCode => Object.hash(
-        onboardingCompleted,
-        locale,
-        themeMode,
-        textScale,
-        notificationsEnabled,
-      );
+    onboardingCompleted,
+    locale,
+    themeMode,
+    textScale,
+    notificationsEnabled,
+  );
 }

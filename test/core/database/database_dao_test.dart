@@ -68,8 +68,10 @@ void main() {
         contentId: '1:1',
         note: 'second',
       );
-      final Bookmark? bookmark =
-          await db.libraryDao.getBookmark(ContentKind.quranAyah, '1:1');
+      final Bookmark? bookmark = await db.libraryDao.getBookmark(
+        ContentKind.quranAyah,
+        '1:1',
+      );
       expect(bookmark?.note, 'second');
       expect(await db.libraryDao.watchBookmarks().first, hasLength(1));
     });
@@ -89,8 +91,10 @@ void main() {
         position: 'page:12',
         fraction: 0.3,
       );
-      final ReadingProgressEntry? progress =
-          await db.readingDao.getProgress(ContentKind.quranSurah, '2');
+      final ReadingProgressEntry? progress = await db.readingDao.getProgress(
+        ContentKind.quranSurah,
+        '2',
+      );
       expect(progress?.position, 'page:12');
       expect(progress?.fraction, 0.3);
     });
@@ -107,8 +111,9 @@ void main() {
         contentId: '2',
         position: 'page:2',
       );
-      final ReadingProgressEntry? latest =
-          await db.readingDao.watchLatestProgress().first;
+      final ReadingProgressEntry? latest = await db.readingDao
+          .watchLatestProgress()
+          .first;
       expect(latest?.contentId, '2');
     });
 
@@ -116,8 +121,9 @@ void main() {
       for (int i = 0; i < ReadingDao.historyLimit + 5; i++) {
         await db.readingDao.recordOpen(ContentKind.quranAyah, '1:$i');
       }
-      final List<ReadingHistoryEntry> rows =
-          await db.readingDao.watchRecentHistory(limit: 1000).first;
+      final List<ReadingHistoryEntry> rows = await db.readingDao
+          .watchRecentHistory(limit: 1000)
+          .first;
       expect(rows, hasLength(ReadingDao.historyLimit));
     });
   });

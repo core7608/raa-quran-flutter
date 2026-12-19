@@ -52,8 +52,10 @@ class MoreScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(context.l10n.appName,
-                          style: context.textTheme.titleLarge),
+                      Text(
+                        context.l10n.appName,
+                        style: context.textTheme.titleLarge,
+                      ),
                       Text(
                         context.l10n.aboutTagline,
                         style: context.textTheme.bodySmall?.copyWith(

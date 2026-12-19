@@ -15,10 +15,7 @@ class PrivacyScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(RaaSpacing.md),
         children: <Widget>[
-          Text(
-            context.l10n.privacyBody,
-            style: context.textTheme.bodyLarge,
-          ),
+          Text(context.l10n.privacyBody, style: context.textTheme.bodyLarge),
         ],
       ),
     );

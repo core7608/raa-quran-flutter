@@ -18,6 +18,6 @@ class ReadingProgressEntries extends Table {
 
   @override
   List<Set<Column>> get uniqueKeys => <Set<Column>>[
-        <Column>{contentType, contentId},
-      ];
+    <Column>{contentType, contentId},
+  ];
 }

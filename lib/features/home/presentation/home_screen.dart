@@ -26,11 +26,12 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<Profile?> profile = ref.watch(profileProvider);
-    final AsyncValue<ReadingProgressEntry?> progress =
-        ref.watch(latestReadingProgressProvider);
+    final AsyncValue<ReadingProgressEntry?> progress = ref.watch(
+      latestReadingProgressProvider,
+    );
     final List<ReadingHistoryEntry> history =
         ref.watch(recentReadingHistoryProvider).value ??
-            const <ReadingHistoryEntry>[];
+        const <ReadingHistoryEntry>[];
 
     final DateTime now = DateTime.now();
     final String localeTag = Localizations.localeOf(context).toLanguageTag();
@@ -114,7 +115,11 @@ class _ContinueReadingCard extends StatelessWidget {
       loading: () => const RaaCard(
         child: Row(
           children: <Widget>[
-            RaaSkeleton(width: 44, height: 44, borderRadius: BorderRadius.all(Radius.circular(RaaRadii.md))),
+            RaaSkeleton(
+              width: 44,
+              height: 44,
+              borderRadius: BorderRadius.all(Radius.circular(RaaRadii.md)),
+            ),
             SizedBox(width: RaaSpacing.sm),
             Expanded(
               child: Column(

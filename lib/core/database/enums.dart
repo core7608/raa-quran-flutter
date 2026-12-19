@@ -24,13 +24,7 @@ enum ContentKind {
 }
 
 /// The kind of resource a download row tracks.
-enum DownloadResourceType {
-  quranPage,
-  quranAudio,
-  translation,
-  tafsir,
-  book,
-}
+enum DownloadResourceType { quranPage, quranAudio, translation, tafsir, book }
 
 /// Lifecycle of a downloaded resource.
 enum DownloadState { queued, downloading, completed, failed, cancelled }

@@ -51,20 +51,14 @@ class RaaScaffold extends StatelessWidget {
                         onPressed: () => Navigator.of(context).maybePop(),
                       )
                     : null,
-                backgroundColor:
-                    scheme.surfaceContainerLowest.withValues(alpha: 0.92),
+                backgroundColor: scheme.surfaceContainerLowest.withValues(
+                  alpha: 0.92,
+                ),
                 border: Border(
-                  bottom: BorderSide(
-                    color: scheme.outlineVariant,
-                    width: 0.5,
-                  ),
+                  bottom: BorderSide(color: scheme.outlineVariant, width: 0.5),
                 ),
               ),
-        child: SafeArea(
-          top: title == null,
-          bottom: false,
-          child: content,
-        ),
+        child: SafeArea(top: title == null, bottom: false, child: content),
       );
     }
 
@@ -77,11 +71,7 @@ class RaaScaffold extends StatelessWidget {
                   ? null
                   : <Widget>[trailing!, const SizedBox(width: 8)],
             ),
-      body: SafeArea(
-        top: title == null,
-        bottom: false,
-        child: content,
-      ),
+      body: SafeArea(top: title == null, bottom: false, child: content),
     );
   }
 }

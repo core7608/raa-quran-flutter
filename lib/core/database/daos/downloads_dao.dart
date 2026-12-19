@@ -13,20 +13,18 @@ class DownloadsDao extends DatabaseAccessor<AppDatabase>
   DownloadsDao(super.db);
 
   Stream<List<Download>> watchAll() {
-    return (select(downloads)
-          ..orderBy(<OrderClauseGenerator<$DownloadsTable>>[
-            ($DownloadsTable t) => OrderingTerm.desc(t.updatedAt),
-          ]))
+    return (select(downloads)..orderBy(<OrderClauseGenerator<$DownloadsTable>>[
+          ($DownloadsTable t) => OrderingTerm.desc(t.updatedAt),
+        ]))
         .watch();
   }
 
   Future<Download?> find(DownloadResourceType type, String resourceId) {
-    return (select(downloads)
-          ..where(
-            ($DownloadsTable t) =>
-                t.resourceType.equalsValue(type) &
-                t.resourceId.equals(resourceId),
-          ))
+    return (select(downloads)..where(
+          ($DownloadsTable t) =>
+              t.resourceType.equalsValue(type) &
+              t.resourceId.equals(resourceId),
+        ))
         .getSingleOrNull();
   }
 
@@ -43,37 +41,37 @@ class DownloadsDao extends DatabaseAccessor<AppDatabase>
     int? byteSize,
     String? errorMessage,
   }) {
-    return (update(downloads)
-          ..where(
-            ($DownloadsTable t) =>
-                t.resourceType.equalsValue(resourceType) &
-                t.resourceId.equals(resourceId),
-          ))
+    return (update(downloads)..where(
+          ($DownloadsTable t) =>
+              t.resourceType.equalsValue(resourceType) &
+              t.resourceId.equals(resourceId),
+        ))
         .write(
-      DownloadsCompanion(
-        state: Value<DownloadState>(state),
-        progress: progress == null
-            ? const Value<double>.absent()
-            : Value<double>(progress),
-        localPath: localPath == null
-            ? const Value<String?>.absent()
-            : Value<String?>(localPath),
-        byteSize:
-            byteSize == null ? const Value<int?>.absent() : Value<int?>(byteSize),
-        errorMessage: errorMessage == null
-            ? const Value<String?>.absent()
-            : Value<String?>(errorMessage),
-        updatedAt: Value<DateTime>(DateTime.now()),
-      ),
-    );
+          DownloadsCompanion(
+            state: Value<DownloadState>(state),
+            progress: progress == null
+                ? const Value<double>.absent()
+                : Value<double>(progress),
+            localPath: localPath == null
+                ? const Value<String?>.absent()
+                : Value<String?>(localPath),
+            byteSize: byteSize == null
+                ? const Value<int?>.absent()
+                : Value<int?>(byteSize),
+            errorMessage: errorMessage == null
+                ? const Value<String?>.absent()
+                : Value<String?>(errorMessage),
+            updatedAt: Value<DateTime>(DateTime.now()),
+          ),
+        );
   }
 
   Future<void> remove(DownloadResourceType type, String resourceId) {
-    return (delete(downloads)
-          ..where(
-            ($DownloadsTable t) =>
-                t.resourceType.equalsValue(type) & t.resourceId.equals(resourceId),
-          ))
+    return (delete(downloads)..where(
+          ($DownloadsTable t) =>
+              t.resourceType.equalsValue(type) &
+              t.resourceId.equals(resourceId),
+        ))
         .go();
   }
 

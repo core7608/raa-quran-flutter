@@ -121,9 +121,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                     label: _page == 0 || isLast
                         ? context.l10n.start
                         : context.l10n.next,
-                    onPressed: _finishing
-                        ? null
-                        : (isLast ? _finish : _next),
+                    onPressed: _finishing ? null : (isLast ? _finish : _next),
                   ),
                   if (_page > 0) ...<Widget>[
                     const SizedBox(height: RaaSpacing.xs),
@@ -263,7 +261,8 @@ class _LanguageStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String? selected = ref.watch(settingsProvider).locale?.languageCode;
-    final String current = selected ?? Localizations.localeOf(context).languageCode;
+    final String current =
+        selected ?? Localizations.localeOf(context).languageCode;
 
     void select(String code) {
       ref.read(settingsProvider.notifier).setLocale(Locale(code));

@@ -21,9 +21,7 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: [
-        settingsRepositoryProvider.overrideWithValue(
-          SettingsRepository(store),
-        ),
+        settingsRepositoryProvider.overrideWithValue(SettingsRepository(store)),
       ],
       child: const RaaApp(),
     ),

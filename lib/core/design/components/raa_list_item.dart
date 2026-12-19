@@ -50,7 +50,8 @@ class RaaListItem extends StatelessWidget {
             ),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: trailing ??
+      trailing:
+          trailing ??
           (showChevron
               ? Icon(
                   isRtl ? Icons.chevron_left : Icons.chevron_right,

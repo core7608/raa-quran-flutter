@@ -51,12 +51,11 @@ class ReadingDao extends DatabaseAccessor<AppDatabase> with _$ReadingDaoMixin {
     ContentKind contentType,
     String contentId,
   ) {
-    return (select(readingProgressEntries)
-          ..where(
-            ($ReadingProgressEntriesTable t) =>
-                t.contentType.equalsValue(contentType) &
-                t.contentId.equals(contentId),
-          ))
+    return (select(readingProgressEntries)..where(
+          ($ReadingProgressEntriesTable t) =>
+              t.contentType.equalsValue(contentType) &
+              t.contentId.equals(contentId),
+        ))
         .getSingleOrNull();
   }
 
@@ -72,12 +71,11 @@ class ReadingDao extends DatabaseAccessor<AppDatabase> with _$ReadingDaoMixin {
   }
 
   Future<void> clearProgress(ContentKind contentType, String contentId) {
-    return (delete(readingProgressEntries)
-          ..where(
-            ($ReadingProgressEntriesTable t) =>
-                t.contentType.equalsValue(contentType) &
-                t.contentId.equals(contentId),
-          ))
+    return (delete(readingProgressEntries)..where(
+          ($ReadingProgressEntriesTable t) =>
+              t.contentType.equalsValue(contentType) &
+              t.contentId.equals(contentId),
+        ))
         .go();
   }
 
@@ -97,19 +95,21 @@ class ReadingDao extends DatabaseAccessor<AppDatabase> with _$ReadingDaoMixin {
   }
 
   Future<void> _trimHistory() async {
-    final List<ReadingHistoryEntry> all = await (select(readingHistoryEntries)
-          ..orderBy(<OrderClauseGenerator<$ReadingHistoryEntriesTable>>[
-            ($ReadingHistoryEntriesTable t) => OrderingTerm.desc(t.openedAt),
-          ]))
-        .get();
+    final List<ReadingHistoryEntry> all =
+        await (select(readingHistoryEntries)
+              ..orderBy(<OrderClauseGenerator<$ReadingHistoryEntriesTable>>[
+                ($ReadingHistoryEntriesTable t) =>
+                    OrderingTerm.desc(t.openedAt),
+              ]))
+            .get();
     if (all.length <= historyLimit) return;
     final List<int> staleIds = all
         .skip(historyLimit)
         .map((ReadingHistoryEntry e) => e.id)
         .toList();
-    await (delete(readingHistoryEntries)
-          ..where((ReadingHistoryEntries t) => t.id.isIn(staleIds)))
-        .go();
+    await (delete(
+      readingHistoryEntries,
+    )..where((ReadingHistoryEntries t) => t.id.isIn(staleIds))).go();
   }
 
   Stream<List<ReadingHistoryEntry>> watchRecentHistory({int limit = 10}) {

@@ -6,9 +6,9 @@ import '../domain/profile.dart';
 
 final Provider<ProfileRepository> profileRepositoryProvider =
     Provider<ProfileRepository>(
-  (Ref ref) => DriftProfileRepository(ref.watch(profileDaoProvider)),
-  name: 'profileRepository',
-);
+      (Ref ref) => DriftProfileRepository(ref.watch(profileDaoProvider)),
+      name: 'profileRepository',
+    );
 
 /// Live profile of the device user.
 final StreamProvider<Profile?> profileProvider = StreamProvider<Profile?>(

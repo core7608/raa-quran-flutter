@@ -17,29 +17,28 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
   // ---------------------------------------------------------------------
 
   Stream<List<Favorite>> watchFavorites() {
-    return (select(favorites)
-          ..orderBy(<OrderClauseGenerator<$FavoritesTable>>[
-            ($FavoritesTable t) => OrderingTerm.desc(t.createdAt),
-          ]))
+    return (select(favorites)..orderBy(<OrderClauseGenerator<$FavoritesTable>>[
+          ($FavoritesTable t) => OrderingTerm.desc(t.createdAt),
+        ]))
         .watch();
   }
 
   Future<bool> isFavorite(ContentKind kind, String contentId) async {
-    final Favorite? row = await (select(favorites)
-          ..where(
-            ($FavoritesTable t) =>
-                t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
-          ))
-        .getSingleOrNull();
+    final Favorite? row =
+        await (select(favorites)..where(
+              ($FavoritesTable t) =>
+                  t.contentType.equalsValue(kind) &
+                  t.contentId.equals(contentId),
+            ))
+            .getSingleOrNull();
     return row != null;
   }
 
   Stream<bool> watchIsFavorite(ContentKind kind, String contentId) {
-    return (select(favorites)
-          ..where(
-            ($FavoritesTable t) =>
-                t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
-          ))
+    return (select(favorites)..where(
+          ($FavoritesTable t) =>
+              t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
+        ))
         .watchSingleOrNull()
         .map((Favorite? row) => row != null);
   }
@@ -52,11 +51,10 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
   }
 
   Future<void> removeFavorite(ContentKind kind, String contentId) {
-    return (delete(favorites)
-          ..where(
-            ($FavoritesTable t) =>
-                t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
-          ))
+    return (delete(favorites)..where(
+          ($FavoritesTable t) =>
+              t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
+        ))
         .go();
   }
 
@@ -75,19 +73,17 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
   // ---------------------------------------------------------------------
 
   Stream<List<Bookmark>> watchBookmarks() {
-    return (select(bookmarks)
-          ..orderBy(<OrderClauseGenerator<$BookmarksTable>>[
-            ($BookmarksTable t) => OrderingTerm.desc(t.createdAt),
-          ]))
+    return (select(bookmarks)..orderBy(<OrderClauseGenerator<$BookmarksTable>>[
+          ($BookmarksTable t) => OrderingTerm.desc(t.createdAt),
+        ]))
         .watch();
   }
 
   Future<Bookmark?> getBookmark(ContentKind kind, String contentId) {
-    return (select(bookmarks)
-          ..where(
-            ($BookmarksTable t) =>
-                t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
-          ))
+    return (select(bookmarks)..where(
+          ($BookmarksTable t) =>
+              t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
+        ))
         .getSingleOrNull();
   }
 
@@ -109,20 +105,16 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
           label: Value<String?>(label),
           note: Value<String?>(note),
         ),
-        target: <Column<Object>>[
-          bookmarks.contentType,
-          bookmarks.contentId,
-        ],
+        target: <Column<Object>>[bookmarks.contentType, bookmarks.contentId],
       ),
     );
   }
 
   Future<void> removeBookmark(ContentKind kind, String contentId) {
-    return (delete(bookmarks)
-          ..where(
-            ($BookmarksTable t) =>
-                t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
-          ))
+    return (delete(bookmarks)..where(
+          ($BookmarksTable t) =>
+              t.contentType.equalsValue(kind) & t.contentId.equals(contentId),
+        ))
         .go();
   }
 }

@@ -18,16 +18,16 @@ class AppearanceScreen extends ConsumerWidget {
     final SettingsNotifier notifier = ref.read(settingsProvider.notifier);
 
     String labelFor(ThemeMode mode) => switch (mode) {
-          ThemeMode.light => context.l10n.themeLight,
-          ThemeMode.dark => context.l10n.themeDark,
-          ThemeMode.system => context.l10n.themeSystem,
-        };
+      ThemeMode.light => context.l10n.themeLight,
+      ThemeMode.dark => context.l10n.themeDark,
+      ThemeMode.system => context.l10n.themeSystem,
+    };
 
     IconData iconFor(ThemeMode mode) => switch (mode) {
-          ThemeMode.light => Icons.light_mode_outlined,
-          ThemeMode.dark => Icons.dark_mode_outlined,
-          ThemeMode.system => Icons.brightness_auto_outlined,
-        };
+      ThemeMode.light => Icons.light_mode_outlined,
+      ThemeMode.dark => Icons.dark_mode_outlined,
+      ThemeMode.system => Icons.brightness_auto_outlined,
+    };
 
     return RaaScaffold(
       title: context.l10n.settingsAppearance,

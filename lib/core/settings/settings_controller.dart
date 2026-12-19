@@ -8,11 +8,11 @@ import 'settings_repository.dart';
 /// and in tests with an in-memory store.
 final Provider<SettingsRepository> settingsRepositoryProvider =
     Provider<SettingsRepository>(
-  (Ref ref) => throw UnimplementedError(
-    'settingsRepositoryProvider must be overridden during bootstrap',
-  ),
-  name: 'settingsRepository',
-);
+      (Ref ref) => throw UnimplementedError(
+        'settingsRepositoryProvider must be overridden during bootstrap',
+      ),
+      name: 'settingsRepository',
+    );
 
 /// The live settings state. Boot-critical values (locale, theme, onboarding
 /// flag) are persisted synchronously on first read and updated optimistically.
@@ -50,14 +50,12 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setNotificationsEnabled(bool value) async {
     if (state.notificationsEnabled == value) return;
     state = state.copyWith(notificationsEnabled: value);
-    await ref
-        .read(settingsRepositoryProvider)
-        .writeNotificationsEnabled(value);
+    await ref.read(settingsRepositoryProvider).writeNotificationsEnabled(value);
   }
 }
 
 final NotifierProvider<SettingsNotifier, AppSettings> settingsProvider =
     NotifierProvider<SettingsNotifier, AppSettings>(
-  SettingsNotifier.new,
-  name: 'settings',
-);
+      SettingsNotifier.new,
+      name: 'settings',
+    );

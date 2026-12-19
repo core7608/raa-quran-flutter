@@ -12,9 +12,9 @@ class PreferencesDao extends DatabaseAccessor<AppDatabase>
   PreferencesDao(super.db);
 
   Future<String?> read(String key) async {
-    final PreferenceEntry? row = await (select(preferenceEntries)
-          ..where((PreferenceEntries t) => t.key.equals(key)))
-        .getSingleOrNull();
+    final PreferenceEntry? row = await (select(
+      preferenceEntries,
+    )..where((PreferenceEntries t) => t.key.equals(key))).getSingleOrNull();
     return row?.value;
   }
 
@@ -36,8 +36,8 @@ class PreferencesDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<void> remove(String key) {
-    return (delete(preferenceEntries)
-          ..where((PreferenceEntries t) => t.key.equals(key)))
-        .go();
+    return (delete(
+      preferenceEntries,
+    )..where((PreferenceEntries t) => t.key.equals(key))).go();
   }
 }

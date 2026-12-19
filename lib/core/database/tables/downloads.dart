@@ -20,6 +20,6 @@ class Downloads extends Table {
 
   @override
   List<Set<Column>> get uniqueKeys => <Set<Column>>[
-        <Column>{resourceType, resourceId},
-      ];
+    <Column>{resourceType, resourceId},
+  ];
 }

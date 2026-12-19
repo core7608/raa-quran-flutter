@@ -47,8 +47,9 @@ class _ProfileForm extends ConsumerStatefulWidget {
 }
 
 class _ProfileFormState extends ConsumerState<_ProfileForm> {
-  late final TextEditingController _name =
-      TextEditingController(text: widget.initial?.name ?? '');
+  late final TextEditingController _name = TextEditingController(
+    text: widget.initial?.name ?? '',
+  );
   late Gender? _gender = widget.initial?.gender;
   String? _nameError;
   bool _saving = false;
@@ -69,14 +70,11 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
       _nameError = null;
       _saving = true;
     });
-    await ref
-        .read(profileRepositoryProvider)
-        .save(name: name, gender: _gender);
+    await ref.read(profileRepositoryProvider).save(name: name, gender: _gender);
     if (!mounted) return;
     setState(() => _saving = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.profileSaved)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.l10n.profileSaved)));
     if (context.canPop()) context.pop();
   }
 
@@ -96,10 +94,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
           autofillHints: const <String>[AutofillHints.name],
         ),
         const SizedBox(height: RaaSpacing.xl),
-        Text(
-          context.l10n.profileGender,
-          style: context.textTheme.titleMedium,
-        ),
+        Text(context.l10n.profileGender, style: context.textTheme.titleMedium),
         const SizedBox(height: RaaSpacing.sm),
         RaaSelectableTile(
           title: context.l10n.genderMale,

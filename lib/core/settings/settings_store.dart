@@ -43,10 +43,10 @@ class SharedPreferencesSettingsStore implements SettingsStore {
   static Future<SharedPreferencesSettingsStore> open() async {
     final SharedPreferencesWithCache prefs =
         await SharedPreferencesWithCache.create(
-      cacheOptions: const SharedPreferencesWithCacheOptions(
-        allowList: SettingsKeys.all,
-      ),
-    );
+          cacheOptions: const SharedPreferencesWithCacheOptions(
+            allowList: SettingsKeys.all,
+          ),
+        );
     return SharedPreferencesSettingsStore(prefs);
   }
 
