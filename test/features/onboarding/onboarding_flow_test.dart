@@ -64,7 +64,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Identity
-    await tester.enterText(find.byType(TextField).first, 'Maryam');
+    await tester.enterText(find.byType(EditableText).first, 'Maryam');
     await tester.ensureVisible(find.text('Female'));
     await tester.tap(find.text('Female'));
     await tester.pump();
