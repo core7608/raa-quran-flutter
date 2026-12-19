@@ -14,7 +14,7 @@ class DiscoverScreen extends StatelessWidget {
     return RaaScaffold(
       title: context.l10n.discoverTitle,
       body: RaaEmptyState(
-        icon: Icons.explore_outlined,
+        imageAsset: 'assets/images/discover-paper.webp',
         title: context.l10n.discoverEmptyTitle,
         body: context.l10n.discoverEmptyBody,
       ),

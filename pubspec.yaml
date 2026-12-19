@@ -73,6 +73,9 @@ flutter:
   # Enables `flutter gen-l10n` during `flutter pub get`.
   generate: true
 
+  assets:
+    - assets/images/
+
   fonts:
     - family: IBM Plex Sans Arabic
       fonts:

@@ -33,6 +33,16 @@ The Quranic Uthmani font is **not yet included**. It will be added in Phase 2
 with its own verified license entry, and the interface font will never be used
 for Quranic text.
 
+### Interface imagery
+
+| Asset | Provider | License | Attribution |
+| ----- | -------- | ------- | ----------- |
+| 7 interface images (`hero-botanical`, `ayah-misty-mountains`, `mushaf-cover`, `listen-leaves`, `library-arch`, `discover-paper`, `onboarding-dawn`) in `assets/images/` | RAA v11 previous project, supplied by the project owner | Project-owned asset set — final redistribution terms to be confirmed before store release | "RAA project imagery, carried over from the RAA v11 source bundle." |
+| 50 book covers in `assets/books/covers/` | Same source bundle | Same caveat; covers may carry publisher artwork rights and must be reviewed before distribution | Same attribution |
+
+These images are used as atmospheric backdrops only; they are never used to
+represent religious content.
+
 ### Software
 
 | Package | Version | License |

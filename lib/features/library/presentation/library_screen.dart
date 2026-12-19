@@ -14,7 +14,7 @@ class LibraryScreen extends StatelessWidget {
     return RaaScaffold(
       title: context.l10n.libraryTitle,
       body: RaaEmptyState(
-        icon: Icons.local_library_outlined,
+        imageAsset: 'assets/images/library-arch.webp',
         title: context.l10n.libraryEmptyTitle,
         body: context.l10n.libraryEmptyBody,
       ),

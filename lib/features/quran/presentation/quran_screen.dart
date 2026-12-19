@@ -14,7 +14,7 @@ class QuranScreen extends StatelessWidget {
     return RaaScaffold(
       title: context.l10n.quranTitle,
       body: RaaEmptyState(
-        icon: Icons.menu_book_outlined,
+        imageAsset: 'assets/images/mushaf-cover.webp',
         title: context.l10n.quranEmptyTitle,
         body: context.l10n.quranEmptyBody,
       ),

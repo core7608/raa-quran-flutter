@@ -3,18 +3,23 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/raa_theme_extension.dart';
 import '../tokens/raa_spacing.dart';
 
-/// Designed empty state: a quiet icon medallion, a short title and an
-/// optional explanation or action.
+/// Designed empty state: a quiet icon medallion (or an image), a short title
+/// and an optional explanation or action.
 class RaaEmptyState extends StatelessWidget {
   const RaaEmptyState({
     super.key,
-    required this.icon,
+    this.icon,
+    this.imageAsset,
     required this.title,
     this.body,
     this.action,
-  });
+  }) : assert(
+         icon != null || imageAsset != null,
+         'Provide an icon or an image for the empty state',
+       );
 
-  final IconData icon;
+  final IconData? icon;
+  final String? imageAsset;
   final String title;
   final String? body;
   final Widget? action;
@@ -28,15 +33,28 @@ class RaaEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: scheme.surfaceContainerHigh,
-                shape: BoxShape.circle,
+            if (imageAsset != null)
+              ClipRRect(
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(RaaRadii.lg),
+                ),
+                child: Image.asset(
+                  imageAsset!,
+                  width: 280,
+                  height: 140,
+                  fit: BoxFit.cover,
+                ),
+              )
+            else
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHigh,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 30, color: scheme.onSurfaceVariant),
               ),
-              child: Icon(icon, size: 30, color: scheme.onSurfaceVariant),
-            ),
             const SizedBox(height: RaaSpacing.md),
             Text(
               title,

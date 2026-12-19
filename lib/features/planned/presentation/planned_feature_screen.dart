@@ -42,6 +42,9 @@ class PlannedFeatureScreen extends StatelessWidget {
       title: title,
       body: RaaEmptyState(
         icon: icon,
+        imageAsset: featureId == 'listen'
+            ? 'assets/images/listen-leaves.webp'
+            : null,
         title: context.l10n.comingSoon,
         body: body,
       ),

@@ -36,7 +36,6 @@ class HomeScreen extends ConsumerWidget {
     final DateTime now = DateTime.now();
     final String localeTag = Localizations.localeOf(context).toLanguageTag();
     final String dateText = DateFormat.yMMMMEEEEd(localeTag).format(now);
-    final ColorScheme scheme = context.colorScheme;
 
     return RaaScaffold(
       body: ListView(
@@ -47,29 +46,11 @@ class HomeScreen extends ConsumerWidget {
           RaaSpacing.xl,
         ),
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: profile.isLoading
-                    ? const RaaSkeleton(width: 180, height: 26)
-                    : Text(
-                        _greeting(context, now.hour, profile.value?.name ?? ''),
-                        style: context.textTheme.headlineSmall,
-                      ),
-              ),
-              RaaIconButton(
-                icon: Icons.settings_outlined,
-                semanticLabel: context.l10n.settingsTitle,
-                onPressed: () => context.push(Routes.settings),
-              ),
-            ],
-          ),
-          const SizedBox(height: RaaSpacing.xxs),
-          Text(
-            dateText,
-            style: context.textTheme.bodySmall?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
+          _HomeHero(
+            greeting: profile.isLoading
+                ? null
+                : _greeting(context, now.hour, profile.value?.name ?? ''),
+            dateText: dateText,
           ),
           const SizedBox(height: RaaSpacing.xl),
           RaaSectionHeader(context.l10n.homeContinueReading),
@@ -100,6 +81,97 @@ class HomeScreen extends ConsumerWidget {
     if (hour < 12) return context.l10n.homeGreetingMorning(name);
     if (hour < 18) return context.l10n.homeGreetingAfternoon(name);
     return context.l10n.homeGreetingEvening(name);
+  }
+}
+
+class _HomeHero extends StatelessWidget {
+  const _HomeHero({required this.greeting, required this.dateText});
+
+  /// Null while the profile is loading.
+  final String? greeting;
+  final String dateText;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme scheme = context.colorScheme;
+    final bool isDark = context.isDark;
+    final bool isRtl = context.isRtl;
+
+    return ClipRRect(
+      borderRadius: const BorderRadius.all(Radius.circular(RaaRadii.xl)),
+      child: SizedBox(
+        height: 172,
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            Transform.flip(
+              flipX: !isRtl,
+              child: Image.asset(
+                'assets/images/hero-botanical.webp',
+                fit: BoxFit.cover,
+                alignment: Alignment.topLeft,
+                excludeFromSemantics: true,
+              ),
+            ),
+            if (isDark)
+              ColoredBox(
+                color: scheme.surfaceContainerLowest.withValues(alpha: 0.55),
+              ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: <Color>[
+                    scheme.surfaceContainerLowest.withValues(alpha: 0),
+                    scheme.surfaceContainerLowest.withValues(alpha: 0.55),
+                    scheme.surfaceContainerLowest,
+                  ],
+                  stops: const <double>[0, 0.5, 1],
+                ),
+              ),
+            ),
+            PositionedDirectional(
+              start: RaaSpacing.lg,
+              end: RaaSpacing.xs,
+              bottom: RaaSpacing.xs,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        if (greeting == null)
+                          const RaaSkeleton(width: 180, height: 26)
+                        else
+                          Text(
+                            greeting!,
+                            style: context.textTheme.headlineSmall,
+                          ),
+                        const SizedBox(height: RaaSpacing.xxs),
+                        Text(
+                          dateText,
+                          style: context.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  RaaIconButton(
+                    icon: Icons.settings_outlined,
+                    semanticLabel: context.l10n.settingsTitle,
+                    onPressed: () => context.push(Routes.settings),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
