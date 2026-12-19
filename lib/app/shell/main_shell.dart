@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/design/theme/raa_theme_extension.dart';
@@ -26,45 +27,39 @@ class MainShell extends StatelessWidget {
     final ColorScheme scheme = context.colorScheme;
 
     if (RaaPlatform.isIOS) {
-      return Scaffold(
+      return GlassScaffold(
+        backgroundColor: scheme.surfaceContainerLowest,
         body: navigationShell,
-        bottomNavigationBar: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(color: scheme.outlineVariant, width: 0.5),
+        bottomBar: GlassTabBar.bottom(
+          selectedIndex: navigationShell.currentIndex,
+          onTabSelected: _goBranch,
+          textStyle: context.textTheme.labelSmall,
+          unselectedLabelStyle: context.textTheme.labelSmall,
+          selectedLabelStyle: context.textTheme.labelSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+          tabs: <GlassTab>[
+            GlassTab(
+              icon: const Icon(CupertinoIcons.house),
+              label: context.l10n.navHome,
             ),
-          ),
-          child: CupertinoTabBar(
-            currentIndex: navigationShell.currentIndex,
-            onTap: _goBranch,
-            activeColor: scheme.primary,
-            inactiveColor: scheme.onSurfaceVariant,
-            backgroundColor: scheme.surface,
-            items: <BottomNavigationBarItem>[
-              BottomNavigationBarItem(
-                icon: const Icon(CupertinoIcons.house),
-                activeIcon: const Icon(CupertinoIcons.house_fill),
-                label: context.l10n.navHome,
-              ),
-              BottomNavigationBarItem(
-                icon: const Icon(CupertinoIcons.book),
-                activeIcon: const Icon(CupertinoIcons.book_fill),
-                label: context.l10n.navQuran,
-              ),
-              BottomNavigationBarItem(
-                icon: const Icon(CupertinoIcons.book_circle),
-                label: context.l10n.navLibrary,
-              ),
-              BottomNavigationBarItem(
-                icon: const Icon(CupertinoIcons.compass),
-                label: context.l10n.navDiscover,
-              ),
-              BottomNavigationBarItem(
-                icon: const Icon(CupertinoIcons.ellipsis_circle),
-                label: context.l10n.navMore,
-              ),
-            ],
-          ),
+            GlassTab(
+              icon: const Icon(CupertinoIcons.book),
+              label: context.l10n.navQuran,
+            ),
+            GlassTab(
+              icon: const Icon(CupertinoIcons.book_circle),
+              label: context.l10n.navLibrary,
+            ),
+            GlassTab(
+              icon: const Icon(CupertinoIcons.compass),
+              label: context.l10n.navDiscover,
+            ),
+            GlassTab(
+              icon: const Icon(CupertinoIcons.ellipsis_circle),
+              label: context.l10n.navMore,
+            ),
+          ],
         ),
       );
     }

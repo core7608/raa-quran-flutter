@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/design/theme/raa_theme.dart';
@@ -76,6 +77,12 @@ class _AppEnvironment extends StatelessWidget {
             tabLabelTextStyle: text.labelSmall,
           ),
         ),
+        child: result,
+      );
+      // iOS 26/27 Liquid Glass theme for the glass widgets used on iOS only.
+      result = LiquidGlassWidgets.wrap(
+        theme: const GlassThemeData.ios27(),
+        brightnessResolver: Theme.maybeBrightnessOf,
         child: result,
       );
     }

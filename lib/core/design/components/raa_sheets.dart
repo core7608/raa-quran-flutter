@@ -1,15 +1,33 @@
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../platform/raa_platform.dart';
 import '../theme/raa_theme_extension.dart';
 import '../tokens/raa_spacing.dart';
 
 /// Shows an RAA-styled modal bottom sheet.
+///
+/// iOS gets the native-feeling Liquid Glass sheet; Android keeps the
+/// Material 3 modal bottom sheet.
 Future<T?> showRaaSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   bool isScrollControlled = true,
   bool useRootNavigator = true,
 }) {
+  if (RaaPlatform.isIOS) {
+    return GlassModalSheet.show<T>(
+      context: context,
+      useRootNavigator: useRootNavigator,
+      builder: (BuildContext sheetContext) {
+        return InheritedGlassSurfaceStyle(
+          surfaceStyle: GlassSurfaceStyle.solid,
+          child: builder(sheetContext),
+        );
+      },
+    );
+  }
+
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: isScrollControlled,
@@ -90,6 +108,27 @@ Future<bool> showRaaConfirmDialog({
   String? cancelLabel,
   bool destructive = false,
 }) async {
+  if (RaaPlatform.isIOS) {
+    final bool? confirmed = await GlassDialog.show<bool>(
+      context: context,
+      title: title,
+      message: message,
+      actions: <GlassDialogAction>[
+        GlassDialogAction(
+          label: cancelLabel ?? context.l10n.cancel,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+        GlassDialogAction(
+          label: confirmLabel,
+          isPrimary: true,
+          isDestructive: destructive,
+          onPressed: () => Navigator.of(context).pop(true),
+        ),
+      ],
+    );
+    return confirmed ?? false;
+  }
+
   final ColorScheme scheme = context.colorScheme;
   final bool? result = await showDialog<bool>(
     context: context,

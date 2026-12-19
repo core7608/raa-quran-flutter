@@ -1,14 +1,17 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../platform/raa_platform.dart';
 import '../theme/raa_theme_extension.dart';
+import '../tokens/raa_spacing.dart';
 
 /// Adaptive page scaffold.
 ///
-/// On iOS it renders a [CupertinoPageScaffold] with a native navigation bar;
-/// on Android a Material 3 [Scaffold] with an [AppBar]. Keeping this in one
-/// place is what lets every screen feel native on both platforms.
+/// On iOS it renders a Liquid Glass [GlassScaffold] with a [GlassAppBar]
+/// (iOS 26/27 style); on Android a Material 3 [Scaffold] with an [AppBar].
+/// Keeping this in one place is what lets every screen feel native on both
+/// platforms.
 class RaaScaffold extends StatelessWidget {
   const RaaScaffold({
     super.key,
@@ -39,26 +42,28 @@ class RaaScaffold extends StatelessWidget {
           );
 
     if (RaaPlatform.isIOS) {
-      return CupertinoPageScaffold(
+      return GlassScaffold(
         backgroundColor: scheme.surfaceContainerLowest,
-        navigationBar: title == null
+        body: content,
+        appBar: title == null
             ? null
-            : CupertinoNavigationBar(
-                middle: Text(title!),
-                trailing: trailing,
+            : GlassAppBar(
+                title: Text(title!),
                 leading: showBackButton && canPop
-                    ? CupertinoNavigationBarBackButton(
+                    ? CupertinoButton(
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size.square(RaaSizes.minTapTarget),
                         onPressed: () => Navigator.of(context).maybePop(),
+                        child: Icon(
+                          context.isRtl
+                              ? CupertinoIcons.forward
+                              : CupertinoIcons.back,
+                          size: RaaSizes.icon,
+                        ),
                       )
                     : null,
-                backgroundColor: scheme.surfaceContainerLowest.withValues(
-                  alpha: 0.92,
-                ),
-                border: Border(
-                  bottom: BorderSide(color: scheme.outlineVariant, width: 0.5),
-                ),
+                actions: trailing == null ? null : <Widget>[trailing!],
               ),
-        child: SafeArea(top: title == null, bottom: false, child: content),
       );
     }
 
