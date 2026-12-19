@@ -63,7 +63,7 @@ lib/
 - **Local database:** Drift/SQLite (drift_flutter)
 - **Lightweight settings:** shared_preferences (sync reads at startup)
 - **Localization:** Flutter `gen-l10n` with Arabic and English ARB files
-- **Adaptive UI:** Cupertino widgets and Liquid Glass on iOS, Material 3 on Android
+- **Adaptive UI:** Liquid Glass chrome on both platforms, with platform-native iconography and Cupertino/Material content widgets.
 
 Private user data lives on the device: profile, preferences, favorites, bookmarks,
 reading progress, history and download metadata. No account and no cloud upload.

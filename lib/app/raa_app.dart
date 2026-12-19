@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/design/theme/raa_theme.dart';
 import '../core/l10n/generated/app_localizations.dart';
-import '../core/platform/raa_platform.dart';
 import '../core/settings/app_settings.dart';
 import '../core/settings/settings_controller.dart';
 import 'router/app_router.dart';
@@ -59,33 +58,34 @@ class _AppEnvironment extends StatelessWidget {
       child: child,
     );
 
-    if (RaaPlatform.isAppleFamily) {
-      final ThemeData theme = Theme.of(context);
-      final ColorScheme scheme = theme.colorScheme;
-      final TextTheme text = theme.textTheme;
-      result = CupertinoTheme(
-        data: CupertinoThemeData(
-          brightness: theme.brightness,
-          primaryColor: scheme.primary,
-          barBackgroundColor: scheme.surface,
-          scaffoldBackgroundColor: scheme.surfaceContainerLowest,
-          textTheme: CupertinoTextThemeData(
-            textStyle: text.bodyMedium,
-            actionTextStyle: text.bodyMedium,
-            navTitleTextStyle: text.titleMedium,
-            navLargeTitleTextStyle: text.displaySmall,
-            tabLabelTextStyle: text.labelSmall,
-          ),
+    // The glass widgets read Cupertino theme values on every platform, so
+    // RAA's typography and colors are installed everywhere.
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    final TextTheme text = theme.textTheme;
+    result = CupertinoTheme(
+      data: CupertinoThemeData(
+        brightness: theme.brightness,
+        primaryColor: scheme.primary,
+        barBackgroundColor: scheme.surface,
+        scaffoldBackgroundColor: scheme.surfaceContainerLowest,
+        textTheme: CupertinoTextThemeData(
+          textStyle: text.bodyMedium,
+          actionTextStyle: text.bodyMedium,
+          navTitleTextStyle: text.titleMedium,
+          navLargeTitleTextStyle: text.displaySmall,
+          tabLabelTextStyle: text.labelSmall,
         ),
-        child: result,
-      );
-      // iOS 26/27 Liquid Glass theme for the glass widgets used on iOS only.
-      result = LiquidGlassWidgets.wrap(
-        theme: const GlassThemeData.ios27(),
-        brightnessResolver: Theme.maybeBrightnessOf,
-        child: result,
-      );
-    }
+      ),
+      child: result,
+    );
+
+    // iOS 27 Liquid Glass theme for the glass widgets, on every platform.
+    result = LiquidGlassWidgets.wrap(
+      theme: const GlassThemeData.ios27(),
+      brightnessResolver: Theme.maybeBrightnessOf,
+      child: result,
+    );
 
     return result;
   }

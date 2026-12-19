@@ -142,15 +142,17 @@ All components live in `lib/core/design/components/`:
 
 | Surface | iOS | Android |
 | ------- | --- | ------- |
-| Page | `CupertinoPageScaffold` + `CupertinoNavigationBar` | `Scaffold` + M3 `AppBar` |
-| Tabs | `CupertinoTabBar` | M3 `NavigationBar` |
+| Page | `GlassScaffold` + `GlassAppBar` | `GlassScaffold` + `GlassAppBar` |
+| Tabs | `GlassTabBar` | `GlassTabBar` |
 | Route transition | `CupertinoPage` slide | Material page |
-| Glass | `liquid_glass_widgets` (selective) | None — Material 3 surfaces |
-| Buttons | Material pill buttons (shared) | Material pill buttons |
+| Glass | `liquid_glass_widgets` on all controls | `liquid_glass_widgets` on all controls |
+| Buttons | Glass pill buttons | Glass pill buttons |
 
-Liquid Glass is only used on iOS, on floating chrome and overlays. Android
-never imitates it. Where the OS does not support glass, RAA falls back to solid
-surfaces.
+Both platforms share the Liquid Glass control layer (project owner's
+direction). The platform difference remains in the icon set, page
+transitions, and the Material/Cupertino content widgets. Where a device cannot
+run the glass shaders, the package falls back to frosted surfaces
+automatically.
 
 ## 11. RTL
 

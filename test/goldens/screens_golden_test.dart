@@ -4,6 +4,7 @@ library;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:raa/app/raa_app.dart';
 import 'package:raa/core/database/app_database.dart';
@@ -165,7 +166,7 @@ void main() {
     await pumpApp(tester, locale: 'ar', onboarded: true);
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(GlassTabBar),
         matching: find.byIcon(Icons.menu_book_outlined),
       ),
     );

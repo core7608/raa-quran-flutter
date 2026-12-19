@@ -4,7 +4,6 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/raa_app.dart';
-import 'core/platform/raa_platform.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/settings/settings_repository.dart';
 import 'core/settings/settings_store.dart';
@@ -15,10 +14,8 @@ Future<void> main() async {
   // Date symbols for every supported locale (Arabic is a first-class locale).
   await initializeDateFormatting();
 
-  // Pre-warm Liquid Glass shaders on Apple platforms (no-op cost elsewhere).
-  if (RaaPlatform.isAppleFamily) {
-    await LiquidGlassWidgets.initialize();
-  }
+  // Pre-warm Liquid Glass shaders (Android defers to first use internally).
+  await LiquidGlassWidgets.initialize();
 
   // Lightweight settings are read synchronously so the first frame already
   // knows the language, theme and whether onboarding is complete.

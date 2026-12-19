@@ -195,6 +195,9 @@ it; screens, router and database are deliberately not exported.
   Cupertino page transitions, selective Liquid Glass
   (`liquid_glass_widgets`).
 - Android: Material 3 (`material_ui`), `NavigationBar`, Material transitions.
+- Glass: Liquid Glass chrome and controls are used on **both** platforms
+  (project owner's direction); Android keeps Material 3 content widgets and
+  its own iconography. `GlassScaffold`/`GlassAppBar`/`GlassTabBar` are shared.
 - Flutter 3.50 split `material_ui` and `cupertino_ui` out of the framework;
   RAA imports those packages consistently and never mixes legacy
   `flutter/material.dart` types with them.
@@ -246,7 +249,7 @@ flutter test --exclude-tags golden
 | Drift over sqflite | Type-safe SQL, streams, migrations, desktop/web support |
 | SharedPreferences split | Synchronous first frame vs rich relational data |
 | `material_ui` + `cupertino_ui` | Flutter 3.50 decoupled design libraries |
-| `liquid_glass_widgets` 1.31.0 | Chosen after comparing 3 packages: most mature, MIT, full-platform fallbacks; used on iOS only behind RAA components |
+| `liquid_glass_widgets` 1.31.0 | Chosen after comparing 3 packages: most mature, MIT, full-platform fallbacks; used on both platforms behind RAA components (owner decision), RAA-tinted |
 | IBM Plex Sans Arabic only | Its Latin glyphs are IBM Plex Sans, one family covers AR+EN |
 | Web/desktop targets | Preview and CI artifacts only; product targets stay Android/iOS |
 

@@ -6,10 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/design/theme/raa_theme_extension.dart';
 import '../../core/platform/raa_platform.dart';
 
-/// Persistent five-destination shell.
-///
-/// iOS gets a [CupertinoTabBar] with SF-style icons; Android gets a Material 3
-/// [NavigationBar]. Each branch keeps its own navigation state.
+/// Persistent five-destination shell with a Liquid Glass tab bar on every
+/// platform. Only the icon set follows the platform's native language.
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.navigationShell});
 
@@ -25,113 +23,50 @@ class MainShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = context.colorScheme;
+    final bool isIOS = RaaPlatform.isIOS;
 
-    if (RaaPlatform.isIOS) {
-      return GlassScaffold(
-        backgroundColor: scheme.surfaceContainerLowest,
-        body: navigationShell,
-        bottomBar: GlassTabBar.bottom(
-          selectedIndex: navigationShell.currentIndex,
-          onTabSelected: _goBranch,
-          selectedIconColor: scheme.primary,
-          unselectedIconColor: scheme.onSurfaceVariant,
-          selectedLabelColor: scheme.primary,
-          unselectedLabelColor: scheme.onSurfaceVariant,
-          interactionGlowColor: scheme.primary.withValues(alpha: 0.25),
-          textStyle: context.textTheme.labelSmall,
-          unselectedLabelStyle: context.textTheme.labelSmall,
-          selectedLabelStyle: context.textTheme.labelSmall?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-          tabs: <GlassTab>[
-            GlassTab(
-              icon: const Icon(CupertinoIcons.house),
-              label: context.l10n.navHome,
-            ),
-            GlassTab(
-              icon: const Icon(CupertinoIcons.book),
-              label: context.l10n.navQuran,
-            ),
-            GlassTab(
-              icon: const Icon(CupertinoIcons.book_circle),
-              label: context.l10n.navLibrary,
-            ),
-            GlassTab(
-              icon: const Icon(CupertinoIcons.compass),
-              label: context.l10n.navDiscover,
-            ),
-            GlassTab(
-              icon: const Icon(CupertinoIcons.ellipsis_circle),
-              label: context.l10n.navMore,
-            ),
-          ],
-        ),
-      );
-    }
-
-    return Scaffold(
+    return GlassScaffold(
+      backgroundColor: scheme.surfaceContainerLowest,
       body: navigationShell,
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: scheme.outlineVariant, width: 0.5),
+      bottomBar: GlassTabBar.bottom(
+        selectedIndex: navigationShell.currentIndex,
+        onTabSelected: _goBranch,
+        selectedIconColor: scheme.primary,
+        unselectedIconColor: scheme.onSurfaceVariant,
+        selectedLabelColor: scheme.primary,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        interactionGlowColor: scheme.primary.withValues(alpha: 0.25),
+        textStyle: context.textTheme.labelSmall,
+        unselectedLabelStyle: context.textTheme.labelSmall,
+        selectedLabelStyle: context.textTheme.labelSmall?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        tabs: <GlassTab>[
+          GlassTab(
+            icon: Icon(isIOS ? CupertinoIcons.house : Icons.home_outlined),
+            label: context.l10n.navHome,
           ),
-        ),
-        child: NavigationBar(
-          selectedIndex: navigationShell.currentIndex,
-          onDestinationSelected: _goBranch,
-          destinations: <Widget>[
-            NavigationDestination(
-              icon: Icon(
-                Icons.home_outlined,
-                color: navigationShell.currentIndex == 0
-                    ? scheme.primary
-                    : scheme.onSurfaceVariant,
-              ),
-              selectedIcon: Icon(Icons.home, color: scheme.primary),
-              label: context.l10n.navHome,
+          GlassTab(
+            icon: Icon(isIOS ? CupertinoIcons.book : Icons.menu_book_outlined),
+            label: context.l10n.navQuran,
+          ),
+          GlassTab(
+            icon: Icon(
+              isIOS ? CupertinoIcons.book_circle : Icons.local_library_outlined,
             ),
-            NavigationDestination(
-              icon: Icon(
-                Icons.menu_book_outlined,
-                color: navigationShell.currentIndex == 1
-                    ? scheme.primary
-                    : scheme.onSurfaceVariant,
-              ),
-              selectedIcon: Icon(Icons.menu_book, color: scheme.primary),
-              label: context.l10n.navQuran,
+            label: context.l10n.navLibrary,
+          ),
+          GlassTab(
+            icon: Icon(isIOS ? CupertinoIcons.compass : Icons.explore_outlined),
+            label: context.l10n.navDiscover,
+          ),
+          GlassTab(
+            icon: Icon(
+              isIOS ? CupertinoIcons.ellipsis_circle : Icons.more_horiz,
             ),
-            NavigationDestination(
-              icon: Icon(
-                Icons.local_library_outlined,
-                color: navigationShell.currentIndex == 2
-                    ? scheme.primary
-                    : scheme.onSurfaceVariant,
-              ),
-              selectedIcon: Icon(Icons.local_library, color: scheme.primary),
-              label: context.l10n.navLibrary,
-            ),
-            NavigationDestination(
-              icon: Icon(
-                Icons.explore_outlined,
-                color: navigationShell.currentIndex == 3
-                    ? scheme.primary
-                    : scheme.onSurfaceVariant,
-              ),
-              selectedIcon: Icon(Icons.explore, color: scheme.primary),
-              label: context.l10n.navDiscover,
-            ),
-            NavigationDestination(
-              icon: Icon(
-                Icons.more_horiz,
-                color: navigationShell.currentIndex == 4
-                    ? scheme.primary
-                    : scheme.onSurfaceVariant,
-              ),
-              label: context.l10n.navMore,
-            ),
-          ],
-        ),
+            label: context.l10n.navMore,
+          ),
+        ],
       ),
     );
   }
