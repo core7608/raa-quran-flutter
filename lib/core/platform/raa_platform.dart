@@ -24,7 +24,10 @@ abstract final class RaaPlatform {
   static bool get isAndroid => target == RaaPlatformTarget.android;
 
   /// Apple platforms that should receive Cupertino-style widgets.
-  static bool get isAppleFamily =>
-      defaultTargetPlatform == TargetPlatform.iOS ||
-      defaultTargetPlatform == TargetPlatform.macOS;
+  static bool get isAppleFamily {
+    final RaaPlatformTarget? override = debugOverride;
+    if (override != null) return override == RaaPlatformTarget.ios;
+    return defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+  }
 }

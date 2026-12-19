@@ -237,7 +237,11 @@ Flutter does not support it.
 
 ## Documentation
 
-- `DESIGN_SYSTEM.md` and `docs/ARCHITECTURE.md` accompany the Phase 1 handoff.
+- [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) — tokens, typography, components, adaptive rules
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — layers, state, routing, persistence, decisions
+- [`docs/SOURCES.md`](docs/SOURCES.md) — content provenance policy and attributions
+- [`docs/REQUIREMENTS_CHECKLIST.md`](docs/REQUIREMENTS_CHECKLIST.md) — requirement statuses
+- `test/goldens/expected/` — screenshot captures of the implemented screens
 
 ## Licenses and credits
 
