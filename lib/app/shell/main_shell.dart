@@ -52,7 +52,7 @@ class MainShell extends StatelessWidget {
                 label: context.l10n.navQuran,
               ),
               BottomNavigationBarItem(
-                icon: const Icon(CupertinoIcons.books),
+                icon: const Icon(CupertinoIcons.book_circle),
                 label: context.l10n.navLibrary,
               ),
               BottomNavigationBarItem(

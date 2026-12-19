@@ -139,5 +139,14 @@
   "profileGender": "Gender",
   "profileSaved": "Profile saved",
   "errorGenericTitle": "Something went wrong",
-  "errorGenericBody": "Please try again."
+  "errorGenericBody": "Please try again.",
+  "languageSystem": "System default",
+  "plannedListenBody": "The audio player arrives with the Quran experience in Phase 2.",
+  "plannedPrayerTimesBody": "Prayer times, notifications and the Ramadan timetable arrive in Phase 4.",
+  "plannedQiblaBody": "The Qibla compass arrives in Phase 4.",
+  "accessibilityTextScaleHint": "Applies to the whole app",
+  "accessibilityReduceMotionBody": "RAA follows the system setting automatically.",
+  "aboutTagline": "A calm, local-first Islamic companion",
+  "sourcesFontAttribution": "IBM Plex Sans Arabic © IBM Corp., SIL Open Font License 1.1.",
+  "sourcesPackageAttribution": "Built with open-source packages: Flutter (BSD-3-Clause), Riverpod (MIT), go_router (BSD-3-Clause), Drift (MIT), liquid_glass_widgets (MIT), cupertino_ui (BSD-3-Clause)."
 }

@@ -329,4 +329,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorGenericBody => 'يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get languageSystem => 'حسب النظام';
+
+  @override
+  String get plannedListenBody =>
+      'مشغّل الصوت يصل مع تجربة القرآن في المرحلة الثانية.';
+
+  @override
+  String get plannedPrayerTimesBody =>
+      'أوقات الصلاة والتنبيهات وجدول رمضان تصل في المرحلة الرابعة.';
+
+  @override
+  String get plannedQiblaBody => 'بوصلة القبلة تصل في المرحلة الرابعة.';
+
+  @override
+  String get accessibilityTextScaleHint => 'يُطبَّق على التطبيق كله';
+
+  @override
+  String get accessibilityReduceMotionBody => 'يتبع راء إعداد النظام تلقائياً.';
+
+  @override
+  String get aboutTagline => 'رفيق إسلامي هادئ يعمل محلياً';
+
+  @override
+  String get sourcesFontAttribution =>
+      'خط IBM Plex Sans Arabic © IBM Corp.، رخصة SIL Open Font License 1.1.';
+
+  @override
+  String get sourcesPackageAttribution =>
+      'بُني بحزم مفتوحة المصدر: Flutter (BSD-3-Clause)، Riverpod (MIT)، go_router (BSD-3-Clause)، Drift (MIT)، liquid_glass_widgets (MIT)، cupertino_ui (BSD-3-Clause).';
 }

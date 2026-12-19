@@ -700,6 +700,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please try again.'**
   String get errorGenericBody;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get languageSystem;
+
+  /// No description provided for @plannedListenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The audio player arrives with the Quran experience in Phase 2.'**
+  String get plannedListenBody;
+
+  /// No description provided for @plannedPrayerTimesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times, notifications and the Ramadan timetable arrive in Phase 4.'**
+  String get plannedPrayerTimesBody;
+
+  /// No description provided for @plannedQiblaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Qibla compass arrives in Phase 4.'**
+  String get plannedQiblaBody;
+
+  /// No description provided for @accessibilityTextScaleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to the whole app'**
+  String get accessibilityTextScaleHint;
+
+  /// No description provided for @accessibilityReduceMotionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'RAA follows the system setting automatically.'**
+  String get accessibilityReduceMotionBody;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A calm, local-first Islamic companion'**
+  String get aboutTagline;
+
+  /// No description provided for @sourcesFontAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'IBM Plex Sans Arabic © IBM Corp., SIL Open Font License 1.1.'**
+  String get sourcesFontAttribution;
+
+  /// No description provided for @sourcesPackageAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Built with open-source packages: Flutter (BSD-3-Clause), Riverpod (MIT), go_router (BSD-3-Clause), Drift (MIT), liquid_glass_widgets (MIT), cupertino_ui (BSD-3-Clause).'**
+  String get sourcesPackageAttribution;
 }
 
 class _AppLocalizationsDelegate

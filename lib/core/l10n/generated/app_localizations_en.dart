@@ -331,4 +331,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorGenericBody => 'Please try again.';
+
+  @override
+  String get languageSystem => 'System default';
+
+  @override
+  String get plannedListenBody =>
+      'The audio player arrives with the Quran experience in Phase 2.';
+
+  @override
+  String get plannedPrayerTimesBody =>
+      'Prayer times, notifications and the Ramadan timetable arrive in Phase 4.';
+
+  @override
+  String get plannedQiblaBody => 'The Qibla compass arrives in Phase 4.';
+
+  @override
+  String get accessibilityTextScaleHint => 'Applies to the whole app';
+
+  @override
+  String get accessibilityReduceMotionBody =>
+      'RAA follows the system setting automatically.';
+
+  @override
+  String get aboutTagline => 'A calm, local-first Islamic companion';
+
+  @override
+  String get sourcesFontAttribution =>
+      'IBM Plex Sans Arabic © IBM Corp., SIL Open Font License 1.1.';
+
+  @override
+  String get sourcesPackageAttribution =>
+      'Built with open-source packages: Flutter (BSD-3-Clause), Riverpod (MIT), go_router (BSD-3-Clause), Drift (MIT), liquid_glass_widgets (MIT), cupertino_ui (BSD-3-Clause).';
 }
